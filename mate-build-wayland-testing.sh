@@ -50,6 +50,7 @@ for dir in \
   wayland-testing/wl-clipboard \
   wayland-testing/xdg-desktop-portal-wlr \
   wayland-testing/polo \
+  wayland-testing/polo-tweaks \
   ; do
 
   # start loop in original directory
