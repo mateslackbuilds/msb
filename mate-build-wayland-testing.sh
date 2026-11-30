@@ -45,9 +45,6 @@ SKIPREBUILD=1
 
 # Loop for all packages
 for dir in \
-  wayland-testing/grim \
-  wayland-testing/slurp \
-  wayland-testing/wl-clipboard \
   wayland-testing/xdg-desktop-portal-wlr \
   wayland-testing/polo \
   wayland-testing/polo-tweaks \

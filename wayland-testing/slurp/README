@@ -1,4 +1,0 @@
-slurp
-
-selects a region in a Wayland compositor and prints to standard
-output.
