@@ -1,0 +1,30 @@
+From 205c9c78e8b5451c58e644399748b1ef06f343e6 Mon Sep 17 00:00:00 2001
+From: "Alexander Berg (Wehrwolfmann)"
+ <256216494+wehrwolfmann@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 18:26:57 +0100
+Subject: [PATCH] desktop: don't treat the desktop's own file as a desktop item
+
+desktop_contains_file() returned TRUE for the self-owned file of
+x-caja-desktop:///, so a "changed" pass over all files (thumbnail
+settings, icon theme, MIME data) made the desktop view add it as an
+icon labelled "x-caja-desktop".
+---
+ libcaja-private/caja-desktop-directory.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/libcaja-private/caja-desktop-directory.c b/libcaja-private/caja-desktop-directory.c
+index ad58c7515..7589226b6 100644
+--- a/libcaja-private/caja-desktop-directory.c
++++ b/libcaja-private/caja-desktop-directory.c
+@@ -84,7 +84,10 @@ desktop_contains_file (CajaDirectory *directory,
+         return TRUE;
+     }
+ 
+-    return file->details->directory == directory;
++    /* The desktop's own file object (x-caja-desktop:///) is not an
++     * item on the desktop. */
++    return file->details->directory == directory &&
++           !caja_file_is_self_owned (file);
+ }
+ 
+ static guint
