@@ -44,6 +44,7 @@ SlackBuild.  As with 'base', each SlackBuild will download the source.
 For users using runlevel 3:
 you can use 'xwmconfig' to select the mate session if you are using X11.
 If you prefer Wayland, you can run startmatewayland.
+NOTE: If you found any issue running Wayland, please have a look on KNOWN_ISSUES.
 
 For users using runlevel 4:
 You can use the default sddm (provided by Slackware's Plasma) or lightdm.

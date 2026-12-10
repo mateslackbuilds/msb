@@ -1,5 +1,11 @@
 The following is a list of known issues with MATE on Slackware:
 
+Thu Dec 10 16:04:07 UTC 2026
+Users trying to run Wayland using wayfire may want to install 3D graphic
+drivers before starting Wayland in order to get best performance.
+Based on my test under virtual machine (VMware), logging to MATE (Wayland)
+without enabling 3D feature will results on a blank screen.
+
 Tue Feb 22 04:55:09 UTC 2022
 Users running latest NVidia drivers (495.46 and 510.54) will not be able
 to run startx due to a bug in xorg-server which has been reported
