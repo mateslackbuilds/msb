@@ -33,7 +33,7 @@ Please use "su" or "su -" to build as root instead of using "sudo".
 and install all the base (required) packages. There are a total of 25 packages
 and they do not replace any stock Slackware packages. The SlackBuilds will use
 wget to download the sources.  Or, you can also manually download the
-sources from: http://pub.mate-desktop.org/releases/1.28 and the download
+sources from: https://github.com/mate-desktop/ and the download
 locations for each dependency and put each source into the corresponding
 directory within 'base' and 'deps'.
 
