@@ -30,7 +30,7 @@ TAG=${TAG:-_msb}
 
 ARCH=noarch
 
-wget -c https://pub.mate-desktop.org/releases/1.28/$PRGNAM-$VERSION.tar.xz
+wget -c https://github.com/mate-desktop/$PRGNAM/releases/download/v$VERSION/$PRGNAM-$VERSION.tar.xz
 
 CWD=$(pwd)
 TMP=${TMP:-/tmp/msb}
