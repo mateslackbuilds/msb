@@ -4,7 +4,7 @@
 # All rights reserved.
 #
 # Copyright 2013 Chess Griffin <chess.griffin@gmail.com> Raleigh, NC
-# Copyright 2013-2018 Willy Sudiarto Raharjo <willysr@slackware-id.org>
+# Copyright 2013-2026 Willy Sudiarto Raharjo <willysr@slackware-id.org>
 # All rights reserved.
 #
 # Based on the xfce-build-all.sh script by Patrick J. Volkerding
@@ -40,6 +40,9 @@ MSBROOT=$(pwd)
 # Check for duplicate sources (default: OFF)
 CHECKDUPLICATE=0
 
+# Skip rebuild package, if the same version is already installed (default: ON)
+SKIPREBUILD=1
+
 # Loop for all base packages
 for dir in \
   base/mate-common \
@@ -68,6 +71,10 @@ for dir in \
   base/mate-power-manager \
   base/mate-system-monitor \
   ; do
+
+  # start loop in original directory
+  cd $MSBROOT || exit 1
+
   # Get the package name
   package=$(echo $dir | cut -f2- -d /)
 
@@ -91,18 +98,26 @@ for dir in \
     fi
   fi
 
+  if [ $SKIPREBUILD -eq 1 ]; then
+    # If the current package version is already installed, skip rebuilding it.
+    pkgname="$(find /var/log/packages/${package}-${version}-*-${build}*msb | sed 's/^.*\///g')"
+    # check against null and non-usable strings
+    if [ -n "$pkgname" ] && [ "${#pkgname}" -gt "${#package}" ]; then
+      echo "MSB package ${pkgname} is already installed ... rebuild skipped"
+      continue
+    fi
+  fi
+
   # The real build starts here
   TMP=$TMP OUTPUT=$OUTPUT sh ${package}.SlackBuild || exit 1
   if [ "$INST" = "1" ]; then
-    PACKAGE=$(ls $OUTPUT/${package}-${version}-*-${build}*msb.txz 2>/dev/null)
+    PACKAGE="$(ls $OUTPUT/${package}-${version}-*-${build}*msb.txz)"
     if [ -f "$PACKAGE" ]; then
       upgradepkg --install-new --reinstall "$PACKAGE"
     else
-      echo "Error:  package to upgrade "$PACKAGE" not found in $OUTPUT"
+      echo "Error:  package to upgrade $PACKAGE not found in $OUTPUT"
       exit 1
     fi
   fi
 
-  # back to original directory
-  cd $MSBROOT
 done
