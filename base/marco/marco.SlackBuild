@@ -80,18 +80,18 @@ find -L . \
 
 CFLAGS="$SLKCFLAGS" \
 CXXFLAGS="$SLKCFLAGS" \
-./configure \
-  --prefix=/usr \
+meson setup \
+  --buildtype=release \
+  --infodir=/usr/info \
   --libdir=/usr/lib${LIBDIRSUFFIX} \
-  --sysconfdir=/etc \
   --localstatedir=/var \
   --mandir=/usr/man \
-  --docdir=/usr/doc/$PRGNAM-$VERSION \
-  --disable-static \
-  --build=$ARCH-slackware-linux
-
-make
-make install DESTDIR=$PKG
+  --prefix=/usr \
+  --sysconfdir=/etc \
+  -Dstrip=true \
+  build/
+"${NINJA:=ninja}" -C build/
+DESTDIR=$PKG $NINJA -C build/ install
 
 # Don't ship .la files:
 rm -f $PKG/{,usr/}lib${LIBDIRSUFFIX}/*.la
