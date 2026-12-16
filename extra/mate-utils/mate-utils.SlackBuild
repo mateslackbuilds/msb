@@ -78,6 +78,10 @@ find -L . \
  \( -perm 666 -o -perm 664 -o -perm 640 -o -perm 600 -o -perm 444 \
   -o -perm 440 -o -perm 400 \) -exec chmod 644 {} \;
 
+sed -i '/YELP_HELP_INIT/d; /\/help\/Makefile/d' configure.ac
+sed -i 's/\bhelp\b//g' */Makefile.am
+autoreconf -fiv
+
 CFLAGS="$SLKCFLAGS" \
 CXXFLAGS="$SLKCFLAGS" \
 ./configure \
@@ -87,10 +91,10 @@ CXXFLAGS="$SLKCFLAGS" \
   --localstatedir=/var \
   --mandir=/usr/man \
   --docdir=/usr/doc/$PRGNAM-$VERSION \
-  --disable-maintainer-flags \
   --disable-static \
   --enable-debug=no \
   --enable-gdict-applet=yes \
+  --enable-gtk-doc-html=no \
   --build=$ARCH-slackware-linux
 
 # This is needed in -current, but should be harmless in -stable as well
